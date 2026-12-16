@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockwork Conservatory — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div id="brand">
+      <div id="gearBadge" aria-hidden="true">⚙</div>
+      <div>
+        <h1>The Clockwork Conservatory</h1>
+        <p id="sceneLine">Spot the difference · Scene 1 of 6</p>
+      </div>
+    </div>
+    <div id="counterCard" aria-live="polite">
+      <span id="leftNumber">7</span>
+      <span id="leftLabel">DIFFERENCES<br>LEFT</span>
+      <span id="foundDots"></span>
+    </div>
+    <div id="stats">
+      <div class="stat"><label>TIME</label><strong id="clock">3:00</strong></div>
+      <div class="stat"><label>SCORE</label><strong id="score">0</strong></div>
+      <div class="stat"><label>STREAK</label><strong id="streak">×0</strong></div>
+    </div>
+  </header>
+
+  <div id="timerTrack"><div id="timerFill"></div><span id="timerCaption">Find them all before the conservatory clock runs out</span></div>
+
+  <section id="panels">
+    <figure class="panelCard">
+      <figcaption><span class="panelTag">ORIGINAL</span><span class="panelHint">study every corner</span></figcaption>
+      <canvas id="panelA" width="1120" height="840" tabindex="0" aria-label="Original picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true"><span>VS</span></div>
+    <figure class="panelCard">
+      <figcaption><span class="panelTag changed">CHANGED</span><span class="panelHint">something is not quite right…</span></figcaption>
+      <canvas id="panelB" width="1120" height="840" tabindex="0" aria-label="Changed picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+  </section>
+
+  <footer id="controls">
+    <div id="sceneProgress" aria-label="Scene progress"></div>
+    <p id="message" aria-live="polite">Click either picture where they differ. A wrong click costs 5 seconds.</p>
+    <div id="buttons">
+      <button id="hintBtn" type="button">💡 Hint <span id="hintCount">3</span></button>
+      <button id="lensBtn" type="button" aria-pressed="false">🔎 Magnifier</button>
+      <button id="pauseBtn" type="button">⏸ Pause</button>
+      <button id="menuBtn" type="button">🗺 Scenes</button>
+      <button id="soundBtn" type="button" aria-pressed="true">🔊 Sound</button>
+    </div>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlayCard">
+      <h2 id="overlayTitle">Choose a scene</h2>
+      <p id="overlayText">Six hand-painted places, 57 hidden changes. Later scenes hide more, and hide them better.</p>
+      <div id="difficultyRow" role="group" aria-label="Difficulty">
+        <button type="button" data-mode="cozy">🌿 Cozy<br><small>more time · 5 hints</small></button>
+        <button type="button" data-mode="classic" class="selected">⚙ Classic<br><small>balanced · 3 hints</small></button>
+        <button type="button" data-mode="expert">🦉 Expert<br><small>less time · 1 hint</small></button>
+      </div>
+      <div id="sceneGrid"></div>
+      <p id="overlayFoot">Keyboard: arrows move the brass crosshair, Enter marks a find, H asks for a hint, M toggles the magnifier.</p>
+      <button id="overlayClose" type="button">Back to the hunt</button>
+    </div>
+  </div>
+
+  <div id="toast" hidden></div>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>

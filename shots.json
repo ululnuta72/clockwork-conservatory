@@ -1,0 +1,6 @@
+[
+  { "name": "1-conservatory.jpg", "query": "?shot=cover" },
+  { "name": "2-lighthouse-bay.jpg", "query": "?shot=bay" },
+  { "name": "3-sky-harbor.jpg", "query": "?shot=sky" },
+  { "name": "4-scene-menu.jpg", "query": "?shot=menu" }
+]
